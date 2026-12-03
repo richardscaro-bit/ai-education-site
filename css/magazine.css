@@ -857,3 +857,8 @@ a.kicker:hover {
 /* About page: author signature at the end of the article body. */
 .page-about .about-signature { margin-top: 32px; margin-bottom: 0; font-size: 19px; line-height: 1.5; color: var(--ink); font-style: normal; font-weight: 400; }
 .page-about .about-signature strong { font-weight: 700; }
+
+/* Research landing page: no photo, so keep the intro and the Topics section at normal paragraph spacing */
+.page-research .art-grid-research { row-gap: 0; }
+.page-research .art-grid-research > .page-hero .lede { padding-bottom: 0; }
+.page-research .art-grid-research > .art-body { padding-top: 14px; }
