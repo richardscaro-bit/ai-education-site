@@ -837,6 +837,10 @@ a.kicker:hover {
   margin: 0 0 14px;
   max-width: 100%;
 }
+/* Sub-nav sits directly under the page title. */
+.page-hero h1:has(+ nav.topic-links) { margin-bottom: 8px; }
+.art-grid-research > .page-hero h1:has(+ nav.topic-links) { margin-bottom: 8px; }
+.page-hero h1 + nav.topic-links { margin-top: 0; margin-bottom: 16px; }
 .kicker + .topic-links { margin-top: -2px; }
 .topic-links a {
   font-family: var(--body);
@@ -915,3 +919,35 @@ a.kicker:hover {
 .page-research .art-grid-research { row-gap: 0; }
 .page-research .art-grid-research > .page-hero .lede { padding-bottom: 0; }
 .page-research .art-grid-research > .art-body { padding-top: 14px; }
+
+/* Feature panels on section pages (same design as the homepage feature). */
+.feature .story-kick,
+.feature h3,
+.feature p {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 120px);
+}
+@media (max-width: 960px) {
+  .feature .story-kick,
+  .feature h3,
+  .feature p { max-width: none; }
+  .feature p.deck { padding-right: 48px; }
+}
+
+/* When the panel takes the hero photo's place, under the lede. */
+.page-hero > .feature {
+  margin: 18px 0 0;
+  max-width: 100%;
+}
+
+/* When the panel sits after the topics grid or the intro. */
+.art-body > .feature {
+  margin: 16px 0 28px;
+}
+
+@media print {
+  .feature { background: #fff; color: var(--ink); }
+  .feature .story-kick, .feature h3, .feature p, .feature a { color: var(--ink); max-width: none; }
+  .feature p.read a, .btn-read { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
+}
