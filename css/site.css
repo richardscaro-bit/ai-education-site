@@ -429,3 +429,4 @@ body.page-for-educators details.category.references-fold .references {
   #site-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 56px; }
   .shell { padding-bottom: 120px; }
 }
+.search-snippet mark { background: var(--wash); color: inherit; padding: 0 2px; border-radius: 3px; }
