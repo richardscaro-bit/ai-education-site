@@ -1,4 +1,4 @@
-/* Client-side search for the local preview. Uses the static index in search-index.js. No network requests. */
+/* Client-side search for the site. Uses the static index in search-index.js. No network requests. */
 (function () {
   var input = document.getElementById("site-search-input");
   var out = document.getElementById("site-search-results");

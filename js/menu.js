@@ -1,4 +1,4 @@
-/* Phone menu toggle for the local preview. Uses body.menu-open with the existing CSS. Matches html/home-menu.html. */
+/* Phone menu toggle for the site. Uses body.menu-open with the existing CSS. */
 (function () {
   var button = document.querySelector(".menu-toggle");
   if (!button) { return; }
