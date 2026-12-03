@@ -857,3 +857,19 @@ a.kicker:hover {
 
 /* leftover topic-map rules kept inert */
 .topic-map { display: none; }
+
+/* Shorter hero and section photos: wide crop, no new images. */
+.hero-illust img { height: 300px; object-fit: cover; object-position: center 62%; }
+@media (max-width: 800px) { .hero-illust img { height: 220px; } }
+@media (max-width: 600px) { .hero-illust img { height: 170px; } }
+
+/* For educators and Research items use the Catalog entry layout. */
+.catalog-card .badge-row { margin: 0 0 6px; }
+.catalog-card h3.ref { font-family: var(--body); font-size: 16.5px; line-height: 1.55; font-weight: 700; margin: 0 0 4px; }
+.catalog-card p.src-sum + p.src-sum { margin-top: -4px; padding-top: 0; }
+.catalog-card p.src-sum:has(+ p.src-sum) { margin-bottom: 0; padding-bottom: 8px; }
+.catalog-card .field-list, .catalog-card .checklist { margin-left: 28px; padding-left: 14px; max-width: 72ch; font-size: 16px; }
+.catalog-card .field-list { padding-left: 0; }
+.catalog-card .field-list dd { font-size: 16px; }
+.catalog-card p.cite + p.cite { margin-top: 4px; }
+@media (max-width: 600px) { .catalog-card .field-list, .catalog-card .checklist { margin-left: 0; } }
