@@ -422,3 +422,10 @@ body.page-for-educators details.category.references-fold .references {
 
 /* Home: single column cards (December 2, 2026) */
 .card-grid.card-grid-single { grid-template-columns: 1fr; }
+/* Desktop: keep the site name and search pinned, scroll only the nav, with room at the bottom. */
+@media (min-width: 801px) {
+  .rail { display: flex; flex-direction: column; overflow: visible; }
+  .rail-top, .name-rule, .site-search { flex: none; }
+  #site-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 56px; }
+  .shell { padding-bottom: 120px; }
+}
