@@ -827,5 +827,9 @@ a.kicker:hover {
 
 /* Overview and Research landing pages: the topics grid uses the full page width like the Catalog. */
 .art-grid-research > .art-body:has(> nav.topic-index) { max-width: none; }
-.art-grid-research > .art-body:has(> nav.topic-index) > :not(nav.topic-index) { max-width: 780px; }
+.art-grid-research > .art-body:has(> nav.topic-index) > :not(nav.topic-index),
+.art-grid-research > .art-body:has(> nav.topic-index) > p.method-note { max-width: none; }
 .art-grid-research > .art-body > nav.topic-index { margin-top: 8px; }
+.art-grid-research:has(> .art-body > nav.topic-index) .hero-illust,
+.art-grid-research:has(> .art-body > nav.topic-index) .hero-illust picture,
+.art-grid-research:has(> .art-body > nav.topic-index) .hero-illust img { max-width: none; width: 100%; }
