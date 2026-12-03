@@ -1034,3 +1034,57 @@ a.kicker:hover {
 .item-grid.source-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .item-grid.source-grid-1 { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 640px) { .item-grid.source-grid-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Site-wide layout (US-68, 3 December 2026) =====
+   (a) Builder (af68479) already made pages full width inside the 1180px wrap, removed the inner caps, and restyled Previous and Next.
+       This file does not change the wrap or bar-in width.
+   (b) Level 1 and 2 pages: hero above main, then catalog sections of cards (the catalog-academic-integrity layout).
+   (c) Level 3 pages: the sibling row under the title, then cards one per row at full width.
+   Browse by subject and by grade band keep the four-column topic tiles (an approved exception to one card per row). */
+.art-grid, .art-grid.solo, .art-grid.wide, .art-grid-research { display: block; grid-template-columns: minmax(0, 1fr); grid-template-areas: "body"; }
+.art-grid.solo { padding-top: 26px; }
+
+/* Cards one per row */
+.item-grid.source-grid-1 { grid-template-columns: minmax(0, 1fr) !important; }
+.section.cards-list { margin: 0 0 8px; }
+.section.cards-list > h2:not(.vh) { margin: 26px 0 6px; }
+.art-body > .section.cards-list:first-child > .item-grid:first-child { margin-top: 0; }
+
+/* Prose kept as written, set in full-width cards */
+.prose-grid { margin-top: 8px; }
+.item-grid > .card.prose-card { padding: 18px 0 20px; }
+.prose-card > :first-child { margin-top: 0; }
+.prose-card > :last-child { margin-bottom: 0; }
+.prose-card h3 { margin: 0 0 8px; }
+.prose-card figure.pull { margin: 18px 0; }
+.prose-card ol.notes-list, .prose-card ul { padding-left: 1.4em; }
+
+/* Tile indexes become catalog cards. Each list item is a card and the link is unchanged. */
+.tile-index > h2 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding-bottom: 0; border: 0; margin: 26px 0 6px; }
+ul.tile-grid { list-style: none; padding: 0; }
+.tile-grid > .tile-card { padding: 0; }
+.tile-card > a, a.tile-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 0 18px; min-height: 44px; text-decoration: none; color: var(--ink); }
+.tile-card b { font-family: var(--head); font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--brand); }
+.tile-card a:hover b, a.tile-card:hover b { text-decoration: underline; }
+.tile-card span, .tile-card .tile-sum { display: block; font-family: var(--body); font-weight: 400; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--muted); line-height: 1.45; }
+
+/* The former feature panel is a catalog card like the others */
+.card.feature-card { background: none; color: var(--ink); padding: 18px 0 20px; }
+.card.feature-card h3 { font-size: 22px; line-height: 1.3; margin: 6px 0 10px; color: var(--ink); }
+.card.feature-card .story-kick { color: var(--accent-ink, var(--brand)); }
+.card.feature-card p { color: var(--ink); font-size: 16px; }
+.card.feature-card p.read a { color: var(--deep); background: var(--paper); border: 2px solid var(--brand); }
+
+/* Home: the magazine blocks are catalog sections now */
+.home-hero h1 { margin-bottom: 18px; }
+.lvl-1 .home-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin: 26px 0 6px; }
+.lvl-1 aside.also > h2 { margin: 26px 0 6px; }
+.lvl-1 .feature-start.card { padding: 18px 0 20px; background: none; }
+
+/* Activity and design pages: the card spans the row */
+.item-grid > article.card.activity { padding: 18px 0 22px; }
+
+@media (max-width: 640px) {
+  .tile-card b { font-size: 17px; }
+  .card.feature-card h3 { font-size: 20px; }
+}
