@@ -1,22 +1,5 @@
-/* Magazine layout helpers: Research menu, keyboard search, and the References drop-down. */
+/* Magazine layout helpers: keyboard search, and the References drop-down. */
 (function () {
-  /* Research drop-down menu in the top bar */
-  var dropBtn = document.querySelector(".drop-btn");
-  var drop = document.getElementById("research-menu");
-  function setDrop(open) {
-    if (!dropBtn) { return; }
-    dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    drop.classList.toggle("open", open);
-  }
-  if (dropBtn && drop) {
-    dropBtn.addEventListener("click", function () { setDrop(dropBtn.getAttribute("aria-expanded") !== "true"); });
-    document.addEventListener("click", function (e) { if (!e.target.closest(".nav-drop")) { setDrop(false); } });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && dropBtn.getAttribute("aria-expanded") === "true") { setDrop(false); dropBtn.focus(); }
-    });
-    drop.addEventListener("focusout", function (e) { if (!e.relatedTarget || !e.relatedTarget.closest(".nav-drop")) { setDrop(false); } });
-  }
-
   /* Keyboard search: "/" focuses the search box, arrow keys move through results */
   var input = document.getElementById("site-search-input");
   var out = document.getElementById("site-search-results");
