@@ -951,3 +951,29 @@ a.kicker:hover {
   .feature .story-kick, .feature h3, .feature p, .feature a { color: var(--ink); max-width: none; }
   .feature p.read a, .btn-read { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
 }
+
+/* Source lists grouped by level and source type (Educators and Research pages).
+   Level sections are equal peers (h2). Source types are h3. Card titles are h4 inside these sections. */
+.source-jump { margin: 22px 0 8px; padding: 16px 20px 14px; background: var(--wash); border: 1px solid var(--edge); }
+.source-jump-label { margin: 0 0 10px; font-weight: 700; font-size: 17px; line-height: 1.4; color: var(--ink); }
+.source-jump ul { list-style: none; margin: 0; padding: 0; }
+.source-jump-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 32px; }
+.source-jump-levels > li { min-width: 0; }
+.source-jump-levels ul { margin: 4px 0 8px; }
+.source-jump a { display: inline-block; padding: 4px 0; font-size: 16px; line-height: 1.35; font-weight: 400; }
+.source-jump a.source-jump-level { font-weight: 700; font-size: 17.5px; color: var(--ink); }
+@media (max-width: 800px) {
+  .source-jump-levels { grid-template-columns: 1fr; }
+  .source-jump a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+.art-body > section.source-level { margin: 0 0 18px; }
+.source-type { margin: 0 0 6px; }
+.source-type > h3 { font-size: 21px; line-height: 1.3; margin: 22px 0 6px; color: var(--ink); }
+.card h4 { font-size: 21px; margin: 4px 0 10px; line-height: 1.3; font-family: var(--head); color: var(--ink); }
+.catalog-card h4.ref { font-family: var(--body); font-size: 16.5px; line-height: 1.55; font-weight: 700; margin: 0 0 4px; }
+.item-grid .catalog-card h4.ref { padding-left: 0; text-indent: 0; }
+.source-type .item-grid { margin-top: 6px; }
+/* Type groups with fewer than 3 sources: 2 sources use 2 equal columns, 1 source uses the full width. 3 or more keep the 3-column grid. */
+.item-grid.source-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.item-grid.source-grid-1 { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 640px) { .item-grid.source-grid-2 { grid-template-columns: minmax(0, 1fr); } }
