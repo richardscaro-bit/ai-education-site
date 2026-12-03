@@ -61,8 +61,8 @@
         });
         return b;
       }
-      bar.appendChild(make("Expand all sections", true, "All sections expanded."));
-      bar.appendChild(make("Collapse all sections", false, "All sections collapsed."));
+      bar.appendChild(make("Expand all", true, "All sections expanded."));
+      bar.appendChild(make("Collapse all", false, "All sections collapsed."));
       bar.appendChild(status);
       nav.appendChild(bar);
     }
@@ -88,4 +88,45 @@
   window.addEventListener("afterprint", function () {
     if (before) { sections.forEach(function (d, i) { d.open = before[i]; }); before = null; }
   });
+})();
+
+/* Compact jump bar: turns the "On this page" link list into one "Jump to a section" menu beside the fold buttons. The links stay in the page for screen readers without JavaScript. */
+(function () {
+  var nav = document.querySelector('nav[aria-label="On this page"]');
+  if (!nav) { return; }
+  var p = nav.querySelector("p");
+  var links = p ? Array.prototype.slice.call(p.querySelectorAll('a[href^="#"]')) : [];
+  if (links.length < 2) { return; }
+  var row = document.createElement("div");
+  row.className = "jump-row";
+  var label = document.createElement("label");
+  label.className = "jump-label";
+  label.setAttribute("for", "jump-select");
+  label.textContent = "Jump to";
+  var sel = document.createElement("select");
+  sel.id = "jump-select";
+  var first = document.createElement("option");
+  first.value = ""; first.textContent = "Choose a section (" + links.length + ")";
+  sel.appendChild(first);
+  links.forEach(function (a) {
+    var o = document.createElement("option");
+    o.value = a.getAttribute("href"); o.textContent = a.textContent;
+    sel.appendChild(o);
+  });
+  sel.addEventListener("change", function () {
+    if (!sel.value) { return; }
+    var t = document.getElementById(decodeURIComponent(sel.value.slice(1)));
+    if (location.hash === sel.value && t) {
+      var n = t; while (n) { if (n.tagName === "DETAILS") { n.open = true; } n = n.parentElement; }
+      t.scrollIntoView();
+    } else { location.hash = sel.value; }
+    sel.value = "";
+  });
+  row.appendChild(label);
+  row.appendChild(sel);
+  var bar = nav.querySelector(".fold-controls");
+  if (bar) { row.appendChild(bar); }
+  p.hidden = true;
+  nav.classList.add("jump-ready");
+  nav.appendChild(row);
 })();

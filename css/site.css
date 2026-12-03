@@ -430,3 +430,8 @@ body.page-for-educators details.category.references-fold .references {
   .shell { padding-bottom: 120px; }
 }
 .search-snippet mark { background: var(--wash); color: inherit; padding: 0 2px; border-radius: 3px; }
+/* Desktop side panel: pinned name and search, a clear divider, and generous room at the end of the link list. */
+@media (min-width: 801px) {
+  #site-nav { border-top: 2px solid var(--edge); padding-top: 10px; margin-top: 4px; padding-bottom: 140px; scroll-padding-bottom: 140px; }
+  .site-search { margin-bottom: 10px; }
+}

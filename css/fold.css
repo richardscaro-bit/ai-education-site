@@ -165,3 +165,13 @@ body.page-ai-detectors details.category.references-fold .references {
   details.category::details-content { content-visibility: visible; display: block; }
   .fold-count { display: none; }
 }
+
+/* Compact jump bar (December 2, 2026): one row with a section menu and the fold buttons. */
+main .wrap > nav.jump-ready[aria-label="On this page"] { padding: 10px 14px; border-radius: 999px; margin: 0 0 28px; }
+.jump-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.jump-label { font-family: var(--navf); font-weight: 700; font-size: 16px; padding-left: 8px; }
+#jump-select { flex: 1 1 260px; min-width: 0; max-width: 520px; min-height: 44px; font-family: var(--navf); font-size: 16px; color: var(--ink); background: #FFFFFF; border: 2px solid var(--brand); border-radius: 999px; padding: 6px 40px 6px 16px; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--brand) 50%), linear-gradient(135deg, var(--brand) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+nav.jump-ready .fold-controls { margin: 0; gap: 8px; }
+nav.jump-ready .fold-controls button { min-height: 44px; padding: 6px 16px; font-size: 15px; }
+html { scroll-padding-top: 110px; }
+@media (max-width: 800px) { main .wrap > nav.jump-ready[aria-label="On this page"] { border-radius: 22px; } .jump-label { width: 100%; padding-left: 4px; } }
