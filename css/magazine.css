@@ -391,7 +391,7 @@ a:hover {
 @media (min-width: 961px) {
   /* Line up the start card with the Walker card as a pair */
   .also .card + .card { margin-top: 38px; }
-  .feature-start { padding: 36px 26px 34px; flex: 1; }
+  .feature-start { padding: 24px 26px 22px; }
 }
 
 /* Long URL wrapping */
@@ -1158,3 +1158,15 @@ article.activity h3, .tiles .card h3, .also .card h3,
   text-decoration-color: var(--accent-ink);
 }
 .card:not(.feature) p.read a:hover { background: none; color: var(--deep); text-decoration-color: var(--deep); }
+
+/* Home: no bold rule above the From the sections tiles */
+.sections-strip.tile-grid { border-top: 0; }
+@media (min-width: 961px) {
+  /* Home: green feature grows so the left column ends level with Also new */
+  .lead-main > .feature { flex: 1 1 auto; }
+}
+/* Home: no faint rule under the lead block, the bold From the sections rule stays */
+.lead { border-bottom: 0; }
+/* Home: a little more room between the From the sections tiles */
+.sections-strip.tile-grid { column-gap: 40px; }
+.sections-strip.tile-grid > .tile-card { padding: 14px 0 16px; }
