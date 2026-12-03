@@ -59,6 +59,10 @@ p.act-note { font-size: 15.5px; color: var(--muted); margin: 10px 0 0; }
   .section-pager a, .section-pager a:visited { color: var(--ink); text-decoration: none; }
   .section-pager a:hover, .section-pager a:focus-visible { color: var(--deep); text-decoration: none; background: var(--wash); }
   .section-pager .pager-label { color: var(--brand); }
+  /* Feature panels keep the site's dark green panel colors */
+  .art-body .feature h2, .art-body .feature h3 { color: #fff; }
+  .art-body .feature a { color: var(--accent); text-decoration-color: var(--accent); }
+  .art-body .feature a:hover { color: #E4A08C; text-decoration-color: #E4A08C; }
 }
 
 /* Activity pages and hub */
