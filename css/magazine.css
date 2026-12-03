@@ -833,3 +833,22 @@ a.kicker:hover {
 .art-grid-research:has(> .art-body > nav.topic-index) .hero-illust,
 .art-grid-research:has(> .art-body > nav.topic-index) .hero-illust picture,
 .art-grid-research:has(> .art-body > nav.topic-index) .hero-illust img { max-width: none; width: 100%; }
+
+/* Item grids: long lists of similar items use cards in columns, like the topics grids. */
+.item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; align-items: stretch; margin: 8px 0 30px; border-top: 3px solid var(--ink); }
+.item-grid > .card { min-width: 0; padding: 16px 0 18px; border-bottom: 1px solid var(--edge); }
+.item-grid > .card:last-child { border-bottom: 1px solid var(--edge); }
+.item-grid > .card.item-wide, .item-grid > .card.feature { grid-column: 1 / -1; }
+.item-grid .catalog-card p.src-sum { margin-left: 0; max-width: none; }
+.item-grid .catalog-card p.cite { padding-left: 0; }
+.item-grid .catalog-card h3.ref { padding-left: 0; text-indent: 0; }
+.item-grid .catalog-card .field-list, .item-grid .catalog-card .checklist { margin-left: 0; max-width: none; }
+.item-grid .catalog-card.item-wide p.src-sum { max-width: 72ch; }
+.item-grid .catalog-card .ref a, .item-grid .catalog-card p.cite a, .item-grid .card p.cite a { overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .item-grid { grid-template-columns: 1fr; } }
+
+/* Pages with an item grid use the full page width, like the overview pages. */
+.art-body:has(.item-grid) { max-width: none; }
+.art-body:has(.item-grid) > section, .art-body:has(.item-grid) > .section, .art-body:has(.item-grid) > p.method-note { max-width: none; }
+.art-body:has(.item-grid) > p:not(.method-note) { max-width: 780px; }
