@@ -6,6 +6,7 @@
 :root {
   --page: #FBFAF6; --paper: #FFFFFF; --ink: #24352A; --ink2: #3A4F40; --muted: #4A5E50;
   --brand: #3D5C45; --deep: #2A3D2E; --wash: #E7EFE8; --edge: #D3E0D6; --rule: #24352A;
+  --accent: #E39A7A; --accent-ink: #9A3F28;
   --head: "Libre Baskerville", Georgia, serif; --body: "Source Sans 3", system-ui, sans-serif;
   --bar: 64px;
 }
@@ -189,18 +190,20 @@ nav.topic-index .fold-controls { max-width: 420px; margin-top: 16px; }
 .feature { background: var(--deep); color: #fff; padding: 44px 46px 40px; position: relative; overflow: hidden; }
 .feature::after { content: ""; position: absolute; right: -90px; bottom: -90px; width: 300px; height: 300px; border-radius: 50%; border: 44px solid rgba(255,255,255,.06); pointer-events: none; }
 .feature .story-kick { color: #CFE5D3; }
-.feature h3 { font-size: 36px; line-height: 1.22; color: #fff; margin: 10px 0 16px; }
-.feature p { color: #E7EFE8; font-size: 17px; }
-.feature p.deck { font-size: 20px; line-height: 1.55; max-width: 640px; }
+.feature h3 { font-size: 32px; line-height: 1.22; color: #fff; margin: 10px 0 16px; }
+.feature p { color: #E7EFE8; font-size: 16px; }
+.feature p.deck { font-size: 16px; line-height: 1.55; max-width: 640px; }
 .feature p.cite { color: #DCEADF; border: 0; padding: 0; }
 .feature a { color: #fff; }
+.feature p.read { font-size: 17px; }
 .feature p.read a, .btn-read { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; background: #fff; color: var(--deep); font-weight: 800; text-decoration: none; border-radius: 2px; position: relative; z-index: 1; }
 .feature p.read a:hover { background: var(--wash); color: var(--deep); }
 .story-kick { display: block; font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
 .also { background: var(--paper); border: 1px solid var(--edge); border-left: 0; padding: 6px 26px 10px; }
 .also > h2 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 18px 0 10px; border-bottom: 3px solid var(--ink); margin: 0 0 4px; }
-.also .card h3 { font-size: 18px; margin: 6px 0 8px; }
-.also .card p, .tiles .card p { font-size: 15.5px; margin-bottom: 6px; line-height: 1.5; color: var(--muted); }
+.also .card h3 { font-size: 16px; margin: 6px 0 8px; }
+.also .card p { font-size: 14px; margin-bottom: 6px; line-height: 1.5; color: var(--muted); }
+.tiles .card p { font-size: 15.5px; margin-bottom: 6px; line-height: 1.5; color: var(--muted); }
 .also .card p.cite, .tiles .card p.cite { border: 0; padding: 0; margin: 0 0 6px; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
 .tiles .card { border-top: 5px solid var(--brand); border-bottom: 0; padding-top: 14px; }
@@ -260,7 +263,7 @@ nav.topic-index .fold-controls { max-width: 420px; margin-top: 16px; }
   nav.topic-index li a { min-height: 44px; }
   .also { border-left: 1px solid var(--edge); }
   .feature { padding: 30px 24px; }
-  .feature h3 { font-size: 27px; }
+  .feature h3 { font-size: 24px; }
   .home-refs .references { columns: 1; }
   .wrap { padding: 0 16px; }
   .section > h2, .art-body > section > h2 { font-size: 25px; }
@@ -285,10 +288,117 @@ nav.topic-index li a { min-height: 44px; }
 .feature p.newest-links { gap: 12px 14px; margin-top: 18px; }
 .card p.newest-date { font-size: 14.5px; color: var(--muted); margin-bottom: 4px; }
 .feature p.newest-date { color: #CFE5D3; }
-/* Home with full prose summaries: feature full width, Also new below in two columns */
-.lead { grid-template-columns: 1fr; }
-.feature p { max-width: 75ch; }
-.also { border-left: 1px solid var(--edge); border-top: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; padding: 6px 30px 18px; }
-.also > h2 { grid-column: 1 / -1; }
-.also .card { border-bottom: 0; }
-@media (max-width: 960px) { .also { grid-template-columns: 1fr; } }
+ }
+
+.all-newest { font-family: var(--body); font-size: 14.5px; font-weight: 800; letter-spacing: .04em; text-transform: none; white-space: nowrap; color: var(--brand); text-decoration: none; }
+.all-newest:hover { text-decoration: underline; }
+.page-newest-research .newest-full .card { padding: 18px 0; border-bottom: 1px solid var(--edge); }
+.page-newest-research .newest-full .card:first-child { padding-top: 0; }
+.page-newest-research .crumb { margin: 0 0 8px; }
+.page-newest-research .crumb a { font-weight: 700; }
+.page-newest-research p.after-back { margin: 28px 0 8px; }
+.page-newest-research .lede-inline { display: none; }
+
+/* Terracotta accent on the deep green base */
+.mast-kick,
+.home-title h1,
+.story-kick,
+.kicker,
+.all-newest {
+  color: var(--accent-ink);
+}
+.feature .story-kick {
+  color: var(--accent);
+}
+.home-head::after {
+  background: var(--accent-ink);
+}
+.tiles .card {
+  border-top-color: var(--accent-ink);
+}
+.also > h2 {
+  border-bottom-color: var(--accent-ink);
+}
+.feature::after {
+  border-color: rgba(227, 154, 122, 0.50);
+}
+a {
+  color: var(--accent-ink);
+  text-decoration-color: var(--accent-ink);
+}
+a:hover {
+  color: var(--deep);
+  text-decoration-color: var(--deep);
+}
+.feature a {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.feature a:hover {
+  color: #E4A08C;
+  text-decoration-color: #E4A08C;
+}
+.feature p.read a,
+.btn-read {
+  background: var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+}
+.feature p.read a:hover,
+.btn-read:hover {
+  background: #E4A08C;
+  color: var(--ink);
+}
+.card p.read a {
+  color: var(--accent-ink);
+  text-decoration-color: var(--accent-ink);
+}
+.sections-strip a:hover b {
+  color: var(--accent-ink);
+}
+.all-newest:hover {
+  color: var(--deep);
+}
+
+/* Where to start block: card under the dark feature, matched to Also new cards */
+.lead-main { display: flex; flex-direction: column; min-width: 0; }
+.feature-start {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  padding: 20px 26px 18px;
+  color: var(--ink);
+}
+.feature-start .story-kick { color: var(--accent-ink); }
+.feature-start h3 { font-size: 16px; margin: 6px 0 8px; }
+.feature-start p { margin: 0 0 6px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.feature-start p:last-child { margin-bottom: 0; }
+.feature-start p.read a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  color: var(--accent-ink);
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent-ink);
+  font-weight: 800;
+  border-radius: 0;
+}
+.feature-start p.read a:hover {
+  background: none;
+  color: var(--deep);
+  text-decoration-color: var(--deep);
+}
+
+@media (max-width: 960px) {
+  .feature-start { padding: 20px 24px 18px; }
+}
+
+@media (min-width: 961px) {
+  /* Line up the start card with the Walker card as a pair */
+  .also .card + .card { margin-top: 38px; }
+  .feature-start { padding: 36px 26px 34px; flex: 1; }
+}
