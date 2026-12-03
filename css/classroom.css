@@ -1,5 +1,5 @@
 /* Classroom resources page: activity blocks, copy box, print styles. Loaded only on for-educators-classroom-resources.html */
-.act-legend { font-size: 16px; line-height: 1.55; color: var(--muted); border-left: 3px solid var(--edge); padding-left: 14px; margin: 0 0 18px; max-width: 42em; }
+.act-legend { font-size: 16px; line-height: 1.55; color: var(--muted); border-left: 3px solid var(--edge); padding-left: 14px; margin: 0 0 18px; max-width: none; }
 .act-legend strong { color: var(--ink); }
 .glance { list-style: none; margin: 0 0 8px; padding: 0; }
 .glance li { padding: 9px 0; border-bottom: 1px solid var(--edge); line-height: 1.45; }
@@ -52,15 +52,19 @@ p.act-note { font-size: 15.5px; color: var(--muted); margin: 10px 0 0; }
 
 /* Colors for this page only: links in the site's dark green, headings in the site's terracotta (existing variables) */
 @media screen {
-  .art-body a, .home-refs a, .section-pager a { color: var(--brand); text-decoration-color: var(--brand); }
-  .art-body a:hover, .home-refs a:hover, .section-pager a:hover { color: var(--deep); text-decoration-color: var(--deep); }
+  .art-body a, .home-refs a { color: var(--brand); text-decoration-color: var(--brand); }
+  .art-body a:hover, .home-refs a:hover { color: var(--deep); text-decoration-color: var(--deep); }
   .page-hero h1, .art-body h2, .art-body h3, .home-refs h2 { color: var(--accent-ink); }
+  .section-pager a, .section-pager a:visited { color: var(--ink); text-decoration: none; }
+  .section-pager a:hover, .section-pager a:focus-visible { color: var(--deep); text-decoration: none; background: var(--wash); }
+  .section-pager .pager-label { color: var(--brand); }
 }
 
 /* Activity pages and hub */
 .back-link { margin: 0 0 16px; font-weight: 700; }
 .art-body > .back-link:last-of-type { margin: 18px 0 0; }
 article.activity.card { border-top: 0; }
+article.activity:has(+ .home-refs) { border-bottom: 0; }
 .item-grid .card .cite { margin-top: 10px; }
 
 /* Print: one activity at a time (Print), or the whole page if printed directly */

@@ -16,7 +16,7 @@
 .post-card-fig img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 2px; }
 .post-hero-fig img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .post-hero-fig { margin: 8px 0 22px; }
-.post-note { font-size: 16.5px; color: var(--ink2); max-width: 860px; }
+.post-note { font-size: 16.5px; color: var(--ink2); max-width: none; }
 .post-index .post-note { margin-top: 8px; }
 div.post-note { background: var(--wash); border-left: 4px solid var(--accent); padding: 14px 18px; margin: 0 0 24px; font-size: 16.5px; line-height: 1.55; }
 .post-meta-hero { margin: 14px 0 0; }
