@@ -1,4 +1,4 @@
-/* Magazine layout helpers: Research menu, keyboard search, and the Sources box on small screens. */
+/* Magazine layout helpers: Research menu, keyboard search, and the References drop-down. */
 (function () {
   /* Research drop-down menu in the top bar */
   var dropBtn = document.querySelector(".drop-btn");
@@ -38,7 +38,45 @@
     });
   }
 
-  /* Sources box starts closed on small screens so the article comes first */
-  var box = document.querySelector("details.src-box");
-  if (box && window.matchMedia && window.matchMedia("(max-width: 960px)").matches) { box.open = false; }
+  /* Open the References drop-down when a footnote or #references link points inside it */
+  function refsDetailsFor(el) {
+    if (!el) { return null; }
+    return el.closest(".home-refs details");
+  }
+  function openRefsFor(el) {
+    var d = refsDetailsFor(el);
+    if (d) { d.open = true; }
+    return d;
+  }
+  function openRefsFromHash() {
+    var hash = location.hash.replace(/^#/, "");
+    if (!hash) { return; }
+    var id;
+    try { id = decodeURIComponent(hash); } catch (err) { id = hash; }
+    var el = document.getElementById(id);
+    if (openRefsFor(el) && el && el.scrollIntoView) {
+      requestAnimationFrame(function () { el.scrollIntoView(); });
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]");
+    if (!a) { return; }
+    var href = a.getAttribute("href");
+    if (!href || href.indexOf("#") === -1) { return; }
+    var raw = href.split("#")[1];
+    if (!raw) { return; }
+    /* same-page hashes only (plain #id or a path that matches this page) */
+    var path = a.pathname || "";
+    if (href.charAt(0) !== "#" && path && path !== location.pathname) { return; }
+    var id;
+    try { id = decodeURIComponent(raw); } catch (err) { id = raw; }
+    var el = document.getElementById(id);
+    openRefsFor(el);
+  }, true);
+  window.addEventListener("hashchange", openRefsFromHash);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", openRefsFromHash);
+  } else {
+    openRefsFromHash();
+  }
 })();
