@@ -1159,6 +1159,163 @@ article.activity h3, .tiles .card h3, .also .card h3,
 }
 .card:not(.feature) p.read a:hover { background: none; color: var(--deep); text-decoration-color: var(--deep); }
 
+/* Phones and small tablets: the decorative ring on green feature panels is smaller and fainter so it stays off the text. */
+@media (max-width: 960px) {
+  .feature::after { right: -70px; bottom: -70px; width: 180px; height: 180px; border-width: 28px; border-color: rgba(227, 154, 122, 0.38); }
+}
+@media (max-width: 640px) {
+  .feature::after { right: -52px; bottom: -52px; width: 130px; height: 130px; border-width: 22px; border-color: rgba(227, 154, 122, 0.34); }
+}
+
+/* Section sub-nav: compact bar with an "In this section" menu.
+   Without JavaScript the list is shown open under the bar. With JavaScript (html.sj) it opens on mouse hover, click, tap, or keyboard (Enter or Space on the button). */
+.topic-links.topic-links-menu {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  max-width: 100%;
+  margin: 0 0 18px;
+  min-height: 48px;
+  padding: 6px 10px 6px 14px;
+  background: var(--wash);
+  border: 1px solid var(--edge);
+}
+.topic-links-menu .subnav-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.topic-links-menu .subnav-home:hover { color: var(--deep); text-decoration: underline; }
+.topic-links-menu .subnav-home[aria-current="page"] { text-decoration: none; }
+.topic-links-menu .subnav-menu-btn {
+  display: none;
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--deep);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  cursor: pointer;
+}
+.topic-links-menu .subnav-menu-btn:hover { color: var(--brand); }
+.topic-links-menu.no-home .subnav-menu-btn { margin-left: 0; padding-left: 0; }
+.topic-links-menu .subnav-chevron {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  translate: 0 -2px;
+  transition: transform .15s ease;
+}
+.topic-links-menu.is-open .subnav-chevron { transform: rotate(225deg); translate: 0 2px; }
+
+.topic-links-menu .subnav-panel {
+  flex: 1 0 100%;
+  display: grid;
+  gap: 10px 22px;
+  margin: 4px -11px -7px -15px;
+  padding: 14px 20px 14px;
+  background: var(--paper);
+  border-top: 1px solid var(--edge);
+}
+.topic-links-menu .subnav-panel.groups { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.topic-links-menu .subnav-panel.plain { grid-template-columns: 1fr; }
+.topic-links-menu .subnav-panel.plain.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.topic-links-menu .subnav-panel.plain.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.topic-links-menu .subnav-group { min-width: 0; }
+.topic-links-menu .subnav-label {
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--edge);
+  font-family: var(--body);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--brand);
+}
+.topic-links-menu .subnav-panel ul { list-style: none; margin: 0; padding: 0; }
+.topic-links-menu .subnav-panel.plain ul { display: contents; }
+.topic-links-menu .subnav-panel li { min-width: 0; }
+.topic-links-menu .subnav-panel a {
+  display: block;
+  padding: 6px 0;
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  text-decoration: none;
+  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.topic-links-menu .subnav-panel a:hover { color: var(--brand); text-decoration: underline; }
+.topic-links-menu .subnav-panel a[aria-current="page"] { color: var(--accent-ink); font-weight: 800; }
+
+/* JavaScript on: a button toggles a floating panel. */
+html.sj .topic-links-menu .subnav-menu-btn { display: inline-flex; }
+html.sj .topic-links-menu .subnav-panel {
+  display: none;
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: calc(100% - 1px);
+  z-index: 80;
+  margin: 0;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--ink);
+  box-shadow: 0 14px 34px rgba(36, 53, 42, .2);
+}
+html.sj .topic-links-menu.is-open .subnav-panel { display: grid; }
+html.sj .topic-links-menu .subnav-panel.plain { right: auto; width: min(calc(100% + 2px), 340px); }
+html.sj .topic-links-menu .subnav-panel.plain.cols-2 { width: min(calc(100% + 2px), 640px); }
+html.sj .topic-links-menu .subnav-panel.plain.cols-3 { width: min(calc(100% + 2px), 920px); }
+
+@media (max-width: 800px) {
+  .topic-links-menu .subnav-panel.groups,
+  .topic-links-menu .subnav-panel.plain.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .topic-links.topic-links-menu { align-items: stretch; }
+  html.sj .topic-links-menu .subnav-menu-btn { margin-left: 0; width: 100%; justify-content: space-between; padding-left: 0; padding-right: 4px; }
+  .topic-links-menu .subnav-panel.groups,
+  .topic-links-menu .subnav-panel.plain,
+  .topic-links-menu .subnav-panel.plain.cols-2,
+  .topic-links-menu .subnav-panel.plain.cols-3 { grid-template-columns: 1fr; gap: 12px; }
+  html.sj .topic-links-menu .subnav-panel.plain,
+  html.sj .topic-links-menu .subnav-panel.plain.cols-2,
+  html.sj .topic-links-menu .subnav-panel.plain.cols-3 { right: -1px; width: auto; }
+}
+/* Touch and keyboard: larger tap targets and a clear focus ring. */
+@media (pointer: coarse) {
+  .topic-links-menu .subnav-panel a { padding: 12px 0; }
+  .topic-links-menu .subnav-home { min-height: 44px; }
+  .topic-links-menu .subnav-menu-btn { min-height: 44px; }
+}
+.topic-links-menu .subnav-menu-btn:focus-visible,
+.topic-links-menu .subnav-home:focus-visible,
+.topic-links-menu .subnav-panel a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+@media print { .topic-links-menu { display: none !important; } }
+
 /* Home: no bold rule above the From the sections tiles */
 .sections-strip.tile-grid { border-top: 0; }
 @media (min-width: 961px) {
@@ -1170,3 +1327,26 @@ article.activity h3, .tiles .card h3, .also .card h3,
 /* Home: a little more room between the From the sections tiles */
 .sections-strip.tile-grid { column-gap: 40px; }
 .sections-strip.tile-grid > .tile-card { padding: 14px 0 16px; }
+
+/* back link on section subpages */
+.page-hero .back-to-section{float:right;margin:10px 0 0 24px;font-size:.95rem;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+@media (max-width:640px){.page-hero .back-to-section{float:none;display:inline-block;margin:0 0 10px}}
+
+/* two-column tile grid (Accessibility sections) */
+@media (min-width:641px){ .item-grid.tile-grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+/* source-type groups side by side (Accessibility All levels) */
+@media (min-width:641px){ .types-side { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px; align-items:start; } .types-side > h2 { grid-column:1 / -1; } .types-side .item-grid.tile-grid-2 { grid-template-columns:1fr; } }
+@media (min-width:641px){ .item-grid.tile-grid-1 { grid-template-columns: 1fr; } }
+@media (min-width:641px){ .item-grid .card-span-full { grid-column: 1 / -1; } }
+/* Compact jump list (Assignment design: Colleges and universities) */
+.source-jump.source-jump-compact { margin: 0 0 22px; padding: 10px 16px 8px; }
+.source-jump-compact .source-jump-label { margin: 0 0 4px; font-size: 15.5px; }
+.source-jump-compact ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.source-jump-compact a { padding: 2px 0; font-size: 15px; }
+@media (max-width: 800px) { .source-jump-compact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; } .source-jump-compact a { min-height: 40px; } }
+@media (max-width: 380px) { .source-jump-compact ul { grid-template-columns: 1fr; } }
+/* Back to top link at the end of each group a jump list points to */
+.source-type .back-to-top { margin: -14px 0 26px; text-align: right; }
+.source-type .back-to-top a { font-size: .95rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+@media (max-width:640px){ .source-type .back-to-top { margin: -10px 0 22px; } .source-type .back-to-top a { display:inline-block; padding:10px 0 4px; } }
