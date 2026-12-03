@@ -1,0 +1,35 @@
+{
+  "name": "AI in Education: A Collectanea for Educators",
+  "short_name": "AI in Education",
+  "start_url": "/html/home.html",
+  "display": "browser",
+  "background_color": "#FBFAF6",
+  "theme_color": "#2A3D2E",
+  "icons": [
+    {
+      "src": "/favicon.svg?v=20261203f",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "/favicon-32x32.png?v=20261203f",
+      "type": "image/png",
+      "sizes": "32x32"
+    },
+    {
+      "src": "/apple-touch-icon.png?v=20261203f",
+      "type": "image/png",
+      "sizes": "180x180"
+    },
+    {
+      "src": "/android-chrome-192x192.png?v=20261203f",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/android-chrome-512x512.png?v=20261203f",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
