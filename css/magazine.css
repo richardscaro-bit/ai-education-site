@@ -852,3 +852,8 @@ a.kicker:hover {
 .art-body:has(.item-grid) { max-width: none; }
 .art-body:has(.item-grid) > section, .art-body:has(.item-grid) > .section, .art-body:has(.item-grid) > p.method-note { max-width: none; }
 .art-body:has(.item-grid) > p:not(.method-note) { max-width: 780px; }
+
+
+/* About page: author signature at the end of the article body. */
+.page-about .about-signature { margin-top: 32px; margin-bottom: 0; font-size: 19px; line-height: 1.5; color: var(--ink); font-style: normal; font-weight: 400; }
+.page-about .about-signature strong { font-weight: 700; }
