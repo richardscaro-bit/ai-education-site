@@ -45,3 +45,16 @@
     });
   });
 })();
+
+/* Older in-page links to the former subject sections now go to the first activity of that section */
+(function () {
+  var legacy = { '#any-subject': 'a-cmu-who', '#writing-languages': 'a-aipp-annbib', '#math-science-computing': 'a-math-critique', '#history-art-business-health': 'a-aipp-history' };
+  function go() {
+    var id = legacy[window.location.hash];
+    if (!id) { return; }
+    var el = document.getElementById(id);
+    if (el) { if (window.history && window.history.replaceState) { window.history.replaceState(null, '', '#' + id); } el.scrollIntoView(); }
+  }
+  go();
+  window.addEventListener('hashchange', go);
+})();

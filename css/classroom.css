@@ -47,6 +47,13 @@ p.act-note { font-size: 15.5px; color: var(--muted); margin: 10px 0 0; }
   .copy-head .copy-btn { width: auto; }
 }
 
+/* Colors for this page only: links in the site's dark green, headings in the site's terracotta (existing variables) */
+@media screen {
+  .art-body a, .home-refs a, .section-pager a { color: var(--brand); text-decoration-color: var(--brand); }
+  .art-body a:hover, .home-refs a:hover, .section-pager a:hover { color: var(--deep); text-decoration-color: var(--deep); }
+  .page-hero h1, .art-body h2, .art-body h3, .home-refs h2 { color: var(--accent-ink); }
+}
+
 /* Print: one activity at a time (Print this activity), or the whole page if printed directly */
 @media print {
   .skip-link, .masthead, .site-footer, .topic-links, .hero-illust, .section-pager, .home-refs, .copy-btn, .print-btn, .act-actions, .glance-wrap, .act-legend, .method-note, #site-search, .page-hero .lede, .page-hero .kicker { display: none !important; }
