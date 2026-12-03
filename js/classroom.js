@@ -1,4 +1,4 @@
-/* Classroom resources: Copy buttons for student instructions and a Print this activity button. No dependencies. */
+/* Classroom resources: Copy buttons for student instructions. No dependencies. */
 (function () {
   function announce(btn, msg) {
     var s = btn.parentNode.querySelector('.cp-status');
@@ -27,21 +27,6 @@
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(function () { done(btn, true); }, function () { done(btn, legacyCopy(el)); });
       } else { done(btn, legacyCopy(el)); }
-    });
-  });
-  function clearPrint() {
-    document.body.classList.remove('print-one');
-    Array.prototype.forEach.call(document.querySelectorAll('.print-me'), function (a) { a.classList.remove('print-me'); });
-  }
-  window.addEventListener('afterprint', clearPrint);
-  Array.prototype.forEach.call(document.querySelectorAll('.print-btn'), function (btn) {
-    btn.addEventListener('click', function () {
-      var art = document.getElementById(btn.getAttribute('data-target'));
-      if (!art) { return; }
-      clearPrint();
-      art.classList.add('print-me');
-      document.body.classList.add('print-one');
-      window.print();
     });
   });
 })();
