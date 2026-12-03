@@ -219,6 +219,8 @@ nav.topic-index .fold-controls { max-width: 420px; margin-top: 16px; }
 .footer-panel { max-width: none; margin: 0 auto; }
 .site-footer p { margin: 0 0 8px; }
 .foot-name { font-family: var(--head); font-weight: 700; color: var(--ink); font-size: 17px; }
+.foot-copy, .foot-note { font-size: 14px; font-weight: 400; color: var(--muted); }
+.foot-copy a, .foot-note a { color: var(--brand); }
 
 /* Phone and tablet */
 @media (max-width: 1100px) {
