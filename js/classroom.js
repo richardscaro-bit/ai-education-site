@@ -46,14 +46,50 @@
   });
 })();
 
-/* Older in-page links to the former subject sections now go to the first activity of that section */
+/* Old in-page links on the hub go to the activity's own page or to the list of activities by level */
 (function () {
-  var legacy = { '#any-subject': 'a-cmu-who', '#writing-languages': 'a-aipp-annbib', '#math-science-computing': 'a-math-critique', '#history-art-business-health': 'a-aipp-history' };
+  if (document.body.classList.contains('activity-page')) { return; }
+  var pages = {
+ "a-cmu-who": "classroom-who-does-chatgpt-think-you-are.html",
+ "a-cmu-earn-a": "classroom-how-do-i-earn-an-a-on-this-assignment.html",
+ "a-aipp-align": "classroom-align-on-the-line-making-ethical-lines-visible.html",
+ "a-aipp-annbib": "classroom-build-an-annotated-bibliography-with-ai.html",
+ "a-actfl-interchange": "classroom-ai-interchange-conversation-practice.html",
+ "a-math-critique": "classroom-critique-an-ai-generated-mathematical-argument.html",
+ "a-nsta-observe": "classroom-notice-and-wonder-with-ai-generated-science.html",
+ "a-nsta-concept": "classroom-critique-an-ai-concept-map.html",
+ "a-cmu-debug": "classroom-find-and-fix-errors-in-ai-generated-code.html",
+ "a-aipp-history": "classroom-immersive-history-a-first-person-narrative.html",
+ "a-art-vocab": "classroom-reverse-engineer-an-image-to-build-visual.html",
+ "a-sydney-bmc": "classroom-map-competitors-onto-a-business-model-canvas.html",
+ "a-tcd-nursing": "classroom-critique-an-ai-drafted-nursing-care-plan.html",
+ "a-cmu-flash": "classroom-flash-brief-an-ai-only-brief.html",
+ "a-nsw-feedback": "classroom-get-feedback-on-writing-against-the-lesson.html",
+ "a-nsw-eald": "classroom-explain-a-word-or-phrase-then-quiz-or-translate.html",
+ "a-hk-avatar": "classroom-interview-an-ai-avatar-of-a-child-in-the-past.html",
+ "a-javed-geo": "classroom-draft-a-three-tier-year-8-geography-task.html",
+ "a-apa-contrib": "classroom-write-an-ai-contribution-statement-for-a-paper.html",
+ "a-usc-protocol": "classroom-decide-how-students-may-use-ai-on-an-assignment.html",
+ "a-carter-aissign": "classroom-aissignment-explore-a-topic-chain-prompts.html"
+};
+  var sections = {
+ "#any-subject": "#by-level",
+ "#writing-languages": "#by-level",
+ "#math-science-computing": "#by-level",
+ "#history-art-business-health": "#by-level",
+ "#k12-and-languages": "#by-level",
+ "#writing-disclosure-decisions": "#by-level",
+ "#at-a-glance": "#by-level"
+};
   function go() {
-    var id = legacy[window.location.hash];
-    if (!id) { return; }
-    var el = document.getElementById(id);
-    if (el) { if (window.history && window.history.replaceState) { window.history.replaceState(null, '', '#' + id); } el.scrollIntoView(); }
+    var h = window.location.hash;
+    if (!h) { return; }
+    var id = h.slice(1);
+    if (pages[id]) { window.location.replace(pages[id]); return; }
+    if (sections[h]) {
+      var el = document.getElementById(sections[h].slice(1));
+      if (el) { if (window.history && window.history.replaceState) { window.history.replaceState(null, '', sections[h]); } el.scrollIntoView(); }
+    }
   }
   go();
   window.addEventListener('hashchange', go);

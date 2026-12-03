@@ -54,6 +54,12 @@ p.act-note { font-size: 15.5px; color: var(--muted); margin: 10px 0 0; }
   .page-hero h1, .art-body h2, .art-body h3, .home-refs h2 { color: var(--accent-ink); }
 }
 
+/* Activity pages and hub */
+.back-link { margin: 0 0 16px; font-weight: 700; }
+.art-body > .back-link:last-of-type { margin: 18px 0 0; }
+article.activity.card { border-top: 0; }
+.item-grid .card .cite { margin-top: 10px; }
+
 /* Print: one activity at a time (Print this activity), or the whole page if printed directly */
 @media print {
   .skip-link, .masthead, .site-footer, .topic-links, .hero-illust, .section-pager, .home-refs, .copy-btn, .print-btn, .act-actions, .glance-wrap, .act-legend, .method-note, #site-search, .page-hero .lede, .page-hero .kicker { display: none !important; }
@@ -73,6 +79,8 @@ p.act-note { font-size: 15.5px; color: var(--muted); margin: 10px 0 0; }
   a { color: #000; text-decoration: none; }
   article.activity .adapted-from a[href]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
   body.print-one .section > h2, body.print-one .guidance-section, body.print-one .page-hero h1 { display: none !important; }
+  body.activity-page.print-one .page-hero h1 { display: block !important; }
+  .back-link, body.activity-page .act-legend, body.activity-page .section-pager { display: none !important; }
   body.print-one article.activity:not(.print-me) { display: none !important; }
   body.print-one .section:not(:has(.print-me)) { display: none !important; }
 }
