@@ -76,5 +76,21 @@ div.post-note { background: var(--wash); border-left: 4px solid var(--accent); p
 }
 
 /* Post body fills the wrap, matching the hero, now that the sidebar is gone. */
-.page-blog-post .art-body { max-width: 960px; }
+.page-blog-post .art-body { max-width: none; }
 .page-blog-post .art-body .post-note { max-width: none; }
+
+.page-blog-post .art-body > p:first-child::first-letter {
+  font-family: inherit;
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  color: inherit;
+}
+.page-blog-post .post-review-note {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink2);
+  margin: 28px 0 8px;
+  max-width: none;
+}
