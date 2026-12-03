@@ -91,3 +91,32 @@ article.activity:has(+ .home-refs) { border-bottom: 0; }
   body.print-one article.activity:not(.print-me) { display: none !important; }
   body.print-one .section:not(:has(.print-me)) { display: none !important; }
 }
+
+/* Resources pages: sub-menu, download links, guides, downloads list */
+.sub-links { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--edge); }
+.sub-links .sub-label { display: block; width: 100%; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 0 0 2px; }
+.act-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+a.print-btn.dl-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.dl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 14px; font-size: 16px; }
+.dl-links .dl-label { font-weight: 700; color: var(--muted); }
+.dl-links a.dl-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 2px solid var(--brand); border-radius: 4px; background: var(--paper); color: var(--deep); font-weight: 700; text-decoration: none; }
+.dl-links a.dl-btn:hover { background: var(--brand); color: var(--paper); }
+.card .dl-links { font-size: 15px; margin: 8px 0 0; }
+.card .dl-links a.dl-btn { min-height: 40px; padding: 0 10px; }
+.dl-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.dl-list li { padding: 10px 0; border-bottom: 1px solid var(--edge); line-height: 1.45; }
+.dl-list .dl-title { font-weight: 700; display: inline-block; margin-right: 8px; }
+.dl-list .dl-files { white-space: nowrap; color: var(--muted); font-size: 16px; }
+.dl-list .dl-files a { font-weight: 700; display: inline-block; min-height: 24px; margin-left: 6px; }
+.guide-body { max-width: 46em; }
+.guide-body h2 { font-size: 26px; margin: 34px 0 10px; padding-top: 14px; border-top: 4px double var(--rule); }
+.guide-body p, .guide-body li { font-size: 18px; }
+.guide-body blockquote { margin: 12px 0 16px; padding: 14px 18px; border: 2px solid var(--brand); border-radius: 4px; background: var(--paper); }
+.guide-body blockquote p { margin: 0; }
+.guide-table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 17px; }
+.guide-table th, .guide-table td { border: 1px solid var(--edge); padding: 8px 12px; text-align: left; vertical-align: top; }
+.guide-table thead th { background: var(--wash); }
+.checklist-boxes { list-style: none; padding-left: 0; }
+.guide-body p.ref { padding-left: 2em; text-indent: -2em; font-size: 16.5px; }
+.anchor-note { font-size: 16px; color: var(--muted); }
+@media print { .dl-links, .sub-links { display: none !important; } }

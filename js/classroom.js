@@ -55,6 +55,12 @@
  "a-javed-geo": "classroom-draft-a-three-tier-year-8-geography-task.html",
  "a-apa-contrib": "classroom-write-an-ai-contribution-statement-for-a-paper.html",
  "a-usc-protocol": "classroom-decide-how-students-may-use-ai-on-an-assignment.html",
+ "a-site-robot": "classroom-is-the-robot-right-about-animals.html",
+ "a-site-agreement": "classroom-our-class-ai-agreement.html",
+ "a-site-training": "classroom-check-the-training-plan.html",
+ "a-site-budget": "classroom-audit-the-budget-memo.html",
+ "a-site-integrity": "classroom-integrity-case-conference.html",
+ "a-site-conclusion": "classroom-does-the-conclusion-follow-from-the-data.html",
  "a-carter-aissign": "classroom-aissignment-explore-a-topic-chain-prompts.html"
 };
   var sections = {
