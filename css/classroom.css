@@ -1,0 +1,71 @@
+/* Classroom resources page: activity blocks, copy box, print styles. Loaded only on for-educators-classroom-resources.html */
+.act-legend { font-size: 16px; line-height: 1.55; color: var(--muted); border-left: 3px solid var(--edge); padding-left: 14px; margin: 0 0 18px; max-width: 42em; }
+.act-legend strong { color: var(--ink); }
+.glance { list-style: none; margin: 0 0 8px; padding: 0; }
+.glance li { padding: 9px 0; border-bottom: 1px solid var(--edge); line-height: 1.45; }
+.glance li:last-child { border-bottom: 0; }
+.glance a { font-weight: 700; display: inline-block; min-height: 24px; }
+.glance .g-meta { display: block; font-size: 15px; color: var(--muted); }
+.glance-group { font-family: var(--body); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin: 16px 0 2px; }
+
+article.activity { padding: 22px 0 22px; border-bottom: 3px solid var(--edge); scroll-margin-top: calc(var(--bar) + 12px); }
+article.activity h3 { font-size: 23px; margin: 4px 0 6px; }
+.adapted-from { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
+.card .adapted-from { font-size: 16px; }
+.act-actions { margin: 6px 0 10px; }
+.act-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 10px 0 6px; padding: 12px 14px; background: var(--wash); border: 1px solid var(--edge); border-radius: 4px; font-size: 16.5px; line-height: 1.45; }
+.act-meta dt { font-weight: 800; color: var(--deep); }
+.act-meta dd { margin: 0; }
+.act-part { margin: 18px 0 0; }
+.act-part h4 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.tag { font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--muted); border: 1px solid var(--edge); border-radius: 3px; padding: 1px 7px; background: var(--paper); }
+.tag-adapt { color: #7A3B12; border-color: #E6C3B1; background: #FFF6F0; }
+.act-part p, .act-part li { font-size: 17.5px; line-height: 1.6; }
+.act-part ol, .act-part ul { margin: 6px 0 0; padding-left: 1.4em; }
+.act-part li { margin: 0 0 6px; }
+p.act-note { font-size: 15.5px; color: var(--muted); margin: 10px 0 0; }
+
+.copy-box { margin: 18px 0 0; border: 2px solid var(--brand); border-radius: 4px; background: var(--paper); }
+.copy-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 12px; background: var(--wash); border-bottom: 1px solid var(--edge); }
+.copy-head h4 { margin: 0; }
+.copy-btn, .print-btn { font: inherit; font-size: 15.5px; font-weight: 700; color: var(--paper); background: var(--deep); border: 2px solid var(--deep); border-radius: 4px; padding: 6px 16px; min-height: 44px; min-width: 88px; cursor: pointer; }
+.print-btn { color: var(--deep); background: var(--paper); border-color: var(--brand); }
+.copy-btn:hover, .print-btn:hover { background: var(--brand); color: var(--paper); border-color: var(--brand); }
+.copy-btn[data-state="done"] { background: #1F5A2B; border-color: #1F5A2B; }
+.copy-text { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--body); font-size: 17px; line-height: 1.6; color: var(--ink); max-width: 100%; }
+.copy-text:focus-visible { outline: 3px solid var(--deep); outline-offset: -3px; }
+.cp-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.guidance { list-style: none; padding: 0; margin: 0; }
+.guidance li { padding: 12px 0; border-bottom: 1px solid var(--edge); font-size: 17.5px; line-height: 1.6; }
+.guidance li:last-child { border-bottom: 0; }
+
+@media (max-width: 600px) {
+  .act-meta { grid-template-columns: 1fr; gap: 0; }
+  .act-meta dd { margin: 0 0 8px; }
+  article.activity h3 { font-size: 21px; }
+  .copy-btn, .print-btn { width: 100%; }
+  .copy-head .copy-btn { width: auto; }
+}
+
+/* Print: one activity at a time (Print this activity), or the whole page if printed directly */
+@media print {
+  .skip-link, .masthead, .site-footer, .topic-links, .hero-illust, .section-pager, .home-refs, .copy-btn, .print-btn, .act-actions, .glance-wrap, .act-legend, .method-note, #site-search, .page-hero .lede, .page-hero .kicker { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .art-grid, .wrap { display: block !important; max-width: none !important; padding: 0 !important; }
+  .art-body { max-width: none !important; padding: 0 !important; }
+  .page-hero { margin: 0 0 8pt !important; padding: 0 !important; }
+  .page-hero h1 { font-size: 18pt; margin: 0 0 6pt; }
+  .section > h2 { font-size: 15pt; border-top: 1px solid #000; margin: 12pt 0 6pt; padding-top: 4pt; }
+  article.activity { break-inside: avoid-page; page-break-inside: avoid; border-bottom: 1px solid #999; padding: 8pt 0; }
+  article.activity h3 { font-size: 15pt; }
+  .act-meta { background: none; border: 1px solid #999; font-size: 11pt; }
+  .act-part p, .act-part li, .adapted-from, .copy-text { font-size: 11pt; line-height: 1.4; color: #000; }
+  .copy-box { border: 1.5px solid #000; break-inside: avoid; page-break-inside: avoid; }
+  .copy-head { background: none; border-bottom: 1px solid #000; padding: 4pt 8pt; }
+  .tag { border: 0; padding: 0; background: none; color: #333; font-style: italic; }
+  a { color: #000; text-decoration: none; }
+  article.activity .adapted-from a[href]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  body.print-one .section > h2, body.print-one .guidance-section, body.print-one .page-hero h1 { display: none !important; }
+  body.print-one article.activity:not(.print-me) { display: none !important; }
+  body.print-one .section:not(:has(.print-me)) { display: none !important; }
+}
