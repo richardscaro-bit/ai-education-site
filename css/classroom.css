@@ -6,10 +6,10 @@
 .glance li:last-child { border-bottom: 0; }
 .glance a { font-weight: 700; display: inline-block; min-height: 24px; }
 .glance .g-meta { display: block; font-size: 15px; color: var(--muted); }
-.glance-group { font-family: var(--body); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin: 16px 0 2px; }
+.glance-group { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--accent-ink); margin: 16px 0 2px; }
 
 article.activity { padding: 22px 0 22px; border-bottom: 3px solid var(--edge); scroll-margin-top: calc(var(--bar) + 12px); }
-article.activity h3 { font-size: 23px; margin: 4px 0 6px; }
+article.activity h3 { font-size: 21px; margin: 4px 0 6px; }
 .adapted-from { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 0 0 10px; }
 .card .adapted-from { font-size: 16px; }
 .act-actions { margin: 6px 0 10px; }
@@ -17,7 +17,8 @@ article.activity h3 { font-size: 23px; margin: 4px 0 6px; }
 .act-meta dt { font-weight: 800; color: var(--deep); }
 .act-meta dd { margin: 0; }
 .act-part { margin: 18px 0 0; }
-.act-part h4 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.act-part h4, .copy-head h4 { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--accent-ink); margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.copy-head h4 { margin: 0; color: var(--ink); }
 .tag { font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--muted); border: 1px solid var(--edge); border-radius: 3px; padding: 1px 7px; background: var(--paper); }
 .tag-adapt { color: #7A3B12; border-color: #E6C3B1; background: #FFF6F0; }
 .act-part p, .act-part li { font-size: 17.5px; line-height: 1.6; }
@@ -94,7 +95,7 @@ article.activity:has(+ .home-refs) { border-bottom: 0; }
 
 /* Resources pages: sub-menu, download links, guides, downloads list */
 .sub-links { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--edge); }
-.sub-links .sub-label { display: block; width: 100%; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); margin: 0 0 2px; }
+.sub-links .sub-label { display: block; width: 100%; font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--brand); margin: 0 0 2px; }
 .act-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 a.print-btn.dl-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .dl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 10px 0 14px; font-size: 16px; }
@@ -109,7 +110,7 @@ a.print-btn.dl-btn { display: inline-flex; align-items: center; justify-content:
 .dl-list .dl-files { white-space: nowrap; color: var(--muted); font-size: 16px; }
 .dl-list .dl-files a { font-weight: 700; display: inline-block; min-height: 24px; margin-left: 6px; }
 .guide-body { max-width: 46em; }
-.guide-body h2 { font-size: 26px; margin: 34px 0 10px; padding-top: 14px; border-top: 4px double var(--rule); }
+.guide-body h2 { margin: 34px 0 10px; padding-top: 14px; border-top: 4px double var(--rule); }
 .guide-body p, .guide-body li { font-size: 18px; }
 .guide-body blockquote { margin: 12px 0 16px; padding: 14px 18px; border: 2px solid var(--brand); border-radius: 4px; background: var(--paper); }
 .guide-body blockquote p { margin: 0; }

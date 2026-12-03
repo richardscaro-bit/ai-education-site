@@ -7,7 +7,7 @@
 .page-blog .post-card { padding-top: 0; }
 .post-card { padding: 26px 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 1.2fr); gap: 22px 28px; align-items: stretch; }
 .post-card-text { min-width: 0; }
-.post-card h3 { font-size: 28px; margin: 6px 0 10px; }
+.post-card h3 { margin: 6px 0 10px; }
 .post-card h3 a { color: var(--ink); text-decoration: none; }
 .post-card h3 a:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-ink); }
 .post-meta { font-size: 15.5px; color: var(--muted); margin: 0 0 12px; }
@@ -30,19 +30,13 @@ div.post-note { background: var(--wash); border-left: 4px solid var(--accent); p
   font-size: 15px;
   line-height: 1.65;
 }
-.page-blog-post .section > h2,
-.page-blog-post .art-body > section > h2 {
-  font-size: 1.25rem;
-}
 .page-blog-post .art-body > section h3,
 .page-blog-post .section > h3 {
-  font-size: 1.125rem;
   margin: 22px 0 8px;
 }
 @media (max-width: 720px) {
   .post-card { grid-template-columns: 1fr; padding: 20px 18px; }
   .post-card-fig { order: -1; height: auto; aspect-ratio: 4 / 3; }
-  .post-card h3 { font-size: 23px; }
 }
 
 /* Post opening: no TOC. Hero image, kicker, title, and lede use the full wrap width, aligned with the search box. Sources stay beside the article body below. */
@@ -53,7 +47,6 @@ div.post-note { background: var(--wash); border-left: 4px solid var(--accent); p
 @media (max-width: 960px) {
   .page-blog-post .page-hero .lede { font-size: 18.5px; }
 }
-.page-blog-post .page-hero h1 { font-size: clamp(1.75rem, 2.6vw + 0.55rem, 2.25rem); }
 .page-blog-post .post-hero-fig { max-width: none; width: 100%; }
 .page-blog-post .post-hero-fig img {
   width: 100%;

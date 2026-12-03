@@ -60,8 +60,9 @@ body.menu-open .menu-toggle { background: var(--ink); color: #fff; }
 /* Article header */
 .hero.page-hero { padding: 40px 0 0; }
 .hero.page-hero .wrap { max-width: 1180px; }
-.kicker { display: block; margin: 0 0 12px; font-weight: 800; font-size: 13.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
-.page-hero h1 { font-size: 46px; max-width: none; margin: 0 0 18px; }
+.kicker { display: block; margin: 0 0 12px; font-weight: 800; font-size: 13.5px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--brand); }
+.page-hero h1 { font-size: 37px; max-width: none; margin: 0 0 18px; }
+.home-hero.page-hero h1 { font-size: 46px; }
 .page-hero .lede { font-size: 22px; line-height: 1.55; color: var(--ink2); max-width: none; margin: 0; padding: 0 0 26px; border-bottom: 1px solid var(--edge); }
 .back-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
 .back-link:hover { text-decoration: underline; }
@@ -76,7 +77,7 @@ main { display: block; }
 .art-body { grid-area: body; min-width: 0; max-width: none; }
 .art-aside { grid-area: aside; position: sticky; top: calc(var(--bar) + 20px); max-height: calc(100vh - var(--bar) - 40px); overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 2px; }
 .side-box { background: var(--paper); border: 2px solid var(--ink); padding: 18px 20px; }
-.side-box h2, .side-box summary { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; padding-bottom: 10px; border-bottom: 3px solid var(--accent-ink); line-height: 1.3; }
+.side-box h2, .side-box summary { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; padding-bottom: 10px; border-bottom: 3px solid var(--accent-ink); line-height: 1.3; }
 .side-box summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin: 0; }
 .side-box summary::-webkit-details-marker { display: none; }
 .side-box summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-right: 4px; }
@@ -103,7 +104,8 @@ nav.toc li a:hover { color: var(--brand); text-decoration: underline; }
 .section { margin: 0 0 30px; }
 .section > h2, .art-body > section > h2 { font-size: 29px; margin: 26px 0 16px; padding-top: 18px; border-top: 3px solid var(--accent-ink); }
 .section > h3 { font-size: 21px; margin: 26px 0 10px; }
-h3 { font-size: 20px; }
+h2 { font-size: 29px; line-height: 1.25; }
+h3, h4 { font-size: 21px; line-height: 1.3; font-family: var(--head); }
 
 /* Stories (cards) */
 .card { padding: 20px 0 18px; border-bottom: 1px solid var(--edge); }
@@ -137,7 +139,7 @@ details.category > summary { list-style: none; cursor: pointer; display: flex; a
 details.category > summary::-webkit-details-marker { display: none; }
 details.category > summary::before { content: ""; flex: none; width: 30px; height: 30px; border: 2px solid var(--accent-ink); border-radius: 50%; background: linear-gradient(var(--accent-ink), var(--accent-ink)) center / 12px 2px no-repeat, linear-gradient(var(--accent-ink), var(--accent-ink)) center / 2px 12px no-repeat; }
 details.category[open] > summary::before { background: linear-gradient(var(--accent-ink), var(--accent-ink)) center / 12px 2px no-repeat; }
-details.category > summary h2 { font-size: 26px; flex: 1 1 auto; border: 0; margin: 0; padding: 0; }
+details.category > summary h2 { flex: 1 1 auto; border: 0; margin: 0; padding: 0; }
 details.category > summary:hover h2 { color: var(--accent-ink); }
 .fold-count { flex: none; font-weight: 800; font-size: 13.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); background: var(--wash); padding: 3px 10px; }
 details.category > .section { margin: 0 0 22px; }
@@ -145,7 +147,7 @@ details.category > .section > h2:first-child { display: none; }
 
 /* References and notes */
 .references .ref, .ref { font-size: 15.5px; line-height: 1.55; padding-left: 28px; text-indent: -28px; margin: 0 0 12px; }
-.references h2 { font-size: 26px; }
+.references h2 { }
 .notes-list { padding-left: 22px; font-size: 16px; }
 .notes-list li { margin: 0 0 10px; }
 sup.fn { font-size: 13px; line-height: 0; }
@@ -157,11 +159,11 @@ sup.fn a { display: inline-block; padding: 0 3px; font-weight: 700; text-decorat
 .art-grid.wide .art-body { max-width: none; }
 .art-grid.wide details.category > .section, .art-grid.wide figure.pull { max-width: none; }
 nav.topic-index { margin: 0 0 34px; }
-nav.topic-index h2 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding-bottom: 10px; border-bottom: 3px solid var(--ink); margin: 0; }
+nav.topic-index h2 { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; padding-bottom: 10px; border-bottom: 3px solid var(--ink); margin: 0; }
 nav.topic-index ul { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 26px; }
 nav.topic-index li a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; min-height: 72px; padding: 14px 0; border-bottom: 1px solid var(--edge); }
 nav.topic-index li:last-child a { border-bottom: 1px solid var(--edge); }
-nav.topic-index b { font-family: var(--head); font-size: 17px; line-height: 1.3; font-weight: 700; }
+nav.topic-index b { font-family: var(--head); font-size: 18px; line-height: 1.3; font-weight: 700; }
 nav.topic-index span { font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
 nav.topic-index .fold-controls { max-width: 420px; margin-top: 16px; }
 .catalog-card { padding: 14px 0; }
@@ -172,10 +174,10 @@ nav.topic-index .fold-controls { max-width: 420px; margin-top: 16px; }
 
 /* Home */
 .home-title { margin: 30px 0 0; }
-.home-title h1 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--brand); }
+.home-title h1 { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--brand); }
 .home-title + section .home-head { margin-top: 8px; }
 .home-head { display: flex; align-items: center; gap: 16px; margin: 30px 0 22px; }
-.home-head h2 { font-family: var(--body); font-size: 15px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
+.home-head h2 { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; white-space: nowrap; color: var(--ink); }
 .home-head::after { content: ""; flex: 1; height: 2px; background: var(--ink); }
 .lead { display: grid; grid-template-columns: 2fr 1fr; border-bottom: 1px solid var(--edge); padding-bottom: 30px; }
 .feature { background: var(--deep); color: #fff; padding: 44px 46px 40px; position: relative; overflow: hidden; }
@@ -189,16 +191,16 @@ nav.topic-index .fold-controls { max-width: 420px; margin-top: 16px; }
 .feature p.read { font-size: 17px; }
 .feature p.read a, .btn-read { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; background: #fff; color: var(--deep); font-weight: 800; text-decoration: none; border-radius: 2px; position: relative; z-index: 1; }
 .feature p.read a:hover { background: var(--wash); color: var(--deep); }
-.story-kick { display: block; font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+.story-kick { display: block; font-weight: 800; font-size: 13.5px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; color: var(--brand); }
 .also { background: var(--paper); border: 1px solid var(--edge); border-left: 0; padding: 6px 26px 10px; }
-.also > h2 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 18px 0 10px; border-bottom: 3px solid var(--ink); margin: 0 0 4px; }
-.also .card h3 { font-size: 16px; margin: 6px 0 8px; }
+.also > h2 { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; padding: 18px 0 10px; border-bottom: 3px solid var(--ink); margin: 0 0 4px; }
+.also .card h3 { font-size: 21px; margin: 6px 0 8px; }
 .also .card p { font-size: 14px; margin-bottom: 6px; line-height: 1.5; color: var(--muted); }
 .tiles .card p { font-size: 15.5px; margin-bottom: 6px; line-height: 1.5; color: var(--muted); }
 .also .card p.cite, .tiles .card p.cite { border: 0; padding: 0; margin: 0 0 6px; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
 .tiles .card { border-top: 5px solid var(--brand); border-bottom: 0; padding-top: 14px; }
-.tiles .card h3 { font-size: 20px; margin: 8px 0 10px; }
+.tiles .card h3 { font-size: 21px; margin: 8px 0 10px; }
 .card p.read a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 .sections-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--edge); }
 .sections-strip a { display: block; padding: 18px 22px 18px 0; border-bottom: 1px solid var(--edge); text-decoration: none; color: var(--ink); min-height: 44px; }
@@ -240,7 +242,9 @@ nav.topic-index .fold-controls { max-width: 420px; margin-top: 16px; }
   .art-grid { grid-template-columns: 1fr; grid-template-areas: "aside" "body"; gap: 18px; padding-top: 20px; }
   .art-aside { position: static; max-height: none; overflow: visible; }
   .src-list { max-height: 320px; }
-  .page-hero h1 { font-size: 34px; }
+  .page-hero h1 { font-size: 27px; }
+  .home-hero.page-hero h1 { font-size: 34px; }
+  h2 { font-size: 25px; }
   .page-hero .lede { font-size: 19.5px; }
   .hero.page-hero { padding-top: 26px; }
   figure.pull { margin: 28px 0; padding: 20px 22px; }
@@ -356,7 +360,7 @@ a:hover {
   color: var(--ink);
 }
 .feature-start .story-kick { color: var(--accent-ink); }
-.feature-start h3 { font-size: 16px; margin: 6px 0 8px; }
+.feature-start h3 { font-size: 21px; line-height: 1.3; margin: 6px 0 8px; }
 .feature-start p { margin: 0 0 6px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .feature-start p:last-child { margin-bottom: 0; }
 .feature-start p.read a {
@@ -441,7 +445,6 @@ details.category > summary .section-head .story-kick {
   color: var(--accent-ink);
 }
 details.category > summary h2 {
-  font-size: 24px;
   line-height: 1.25;
   border: 0;
   margin: 0;
@@ -477,14 +480,7 @@ details.category > .section > p:first-child { margin-top: 4px; }
   .page-newest-research .feature p.deck { padding-right: 48px; }
 }
 
-/* K-12 prototype and catalog title sizes: about 20% smaller H1, lede 19px */
-.page-research-catalog .page-hero h1,
-.page-k-12 .page-hero h1,
-.page-for-educators .page-hero h1,
-.research-page .page-hero h1,
-.page-where-to-start .page-hero h1 {
-  font-size: 37px;
-}
+/* Lede size on catalog and section overviews (titles use the shared page-title size) */
 .page-research-catalog .page-hero .lede,
 .page-for-educators .page-hero .lede,
 .research-page .page-hero .lede,
@@ -558,10 +554,11 @@ details.category > .section > p:first-child { margin-top: 4px; }
 .section-pager .pager-label {
   display: block;
   font-family: var(--body);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 800;
   letter-spacing: .16em;
   text-transform: uppercase;
+  line-height: 1.3;
   color: var(--brand);
 }
 .section-pager .pager-title {
@@ -597,13 +594,6 @@ a.kicker:hover {
 }
 
 @media (max-width: 960px) {
-  .page-research-catalog .page-hero h1,
-  .page-k-12 .page-hero h1,
-  .page-for-educators .page-hero h1,
-  .research-page .page-hero h1,
-  .page-where-to-start .page-hero h1 {
-    font-size: 27px;
-  }
   .page-research-catalog .page-hero .lede,
   .page-k-12 .page-hero .lede,
   .page-for-educators .page-hero .lede,
@@ -1060,7 +1050,7 @@ a.kicker:hover {
 .prose-card ol.notes-list, .prose-card ul { padding-left: 1.4em; }
 
 /* Tile indexes become catalog cards. Each list item is a card and the link is unchanged. */
-.tile-index > h2 { font-family: var(--body); font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding-bottom: 0; border: 0; margin: 26px 0 6px; }
+.tile-index > h2 { font-family: var(--body); font-size: 13.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; line-height: 1.3; padding-bottom: 0; border: 0; margin: 26px 0 6px; }
 ul.tile-grid { list-style: none; padding: 0; }
 .tile-grid > .tile-card { padding: 0; }
 .tile-card > a, a.tile-card { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 0 18px; min-height: 44px; text-decoration: none; color: var(--ink); }
@@ -1070,10 +1060,9 @@ ul.tile-grid { list-style: none; padding: 0; }
 
 /* The former feature panel is a catalog card like the others */
 .card.feature-card { background: none; color: var(--ink); padding: 18px 0 20px; }
-.card.feature-card h3 { font-size: 22px; line-height: 1.3; margin: 6px 0 10px; color: var(--ink); }
+.card.feature-card h3 { font-size: 21px; line-height: 1.3; margin: 6px 0 10px; color: var(--ink); }
 .card.feature-card .story-kick { color: var(--accent-ink, var(--brand)); }
 .card.feature-card p { color: var(--ink); font-size: 16px; }
-.card.feature-card p.read a { color: var(--deep); background: var(--paper); border: 2px solid var(--brand); }
 
 /* Home: the magazine blocks are catalog sections now */
 .home-hero h1 { margin-bottom: 18px; }
@@ -1085,6 +1074,87 @@ ul.tile-grid { list-style: none; padding: 0; }
 .item-grid > article.card.activity { padding: 18px 0 22px; }
 
 @media (max-width: 640px) {
-  .tile-card b { font-size: 17px; }
-  .card.feature-card h3 { font-size: 20px; }
+  .tile-card b, nav.topic-index b, .sections-strip b { font-size: 17px; }
+  .card.feature-card h3 { font-size: 21px; }
 }
+
+/* Heading scale: one size per role, site-wide. The homepage hero title and the
+   masthead site title are exempt and keep their own sizes. */
+.page-hero h1 { font-size: 37px; line-height: 1.25; }
+.home-hero.page-hero h1 { font-size: 46px; line-height: 1.25; }
+h2 { font-size: 29px; line-height: 1.25; font-family: var(--head); }
+.references h2, .guide-body h2, details.category > summary h2 { font-size: 29px; }
+h3, h4,
+.section > h3, .source-type > h3, .band-head,
+.card h3, .card h4, .prose-card h3,
+article.activity h3, .tiles .card h3, .also .card h3,
+.card.feature-card h3, .feature-start h3, .post-card h3 {
+  font-size: 21px;
+  line-height: 1.3;
+  font-family: var(--head);
+  font-weight: 700;
+}
+.catalog-card h3.ref, .catalog-card h4.ref {
+  font-family: var(--body);
+  font-size: 16.5px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+.feature h3 { font-size: 32px; line-height: 1.22; }
+.feature-start h3 { font-size: 21px; line-height: 1.3; }
+.kicker, .story-kick, .pager-label, .glance-group, .sub-label,
+.act-part h4, .copy-head h4,
+.side-box h2, .side-box summary, nav.topic-index h2, .also > h2,
+.tile-index > h2, .home-head h2, .home-title h1 {
+  font-family: var(--body);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.tile-card b, nav.topic-index b, .sections-strip b {
+  font-family: var(--head);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.section-pager .pager-title { font-size: 17px; line-height: 1.3; font-family: var(--head); font-weight: 700; }
+@media (max-width: 960px) {
+  .page-hero h1 { font-size: 27px; }
+  .home-hero.page-hero h1 { font-size: 34px; }
+  h2 { font-size: 25px; }
+  .references h2, .guide-body h2, details.category > summary h2 { font-size: 25px; }
+  .feature h3 { font-size: 24px; }
+  .kicker, .story-kick, .pager-label, .glance-group, .sub-label,
+  .act-part h4, .copy-head h4,
+  .side-box h2, .side-box summary, nav.topic-index h2, .also > h2,
+  .tile-index > h2, .home-head h2, .home-title h1 { font-size: 13.5px; }
+}
+@media (max-width: 640px) {
+  .tile-card b, nav.topic-index b, .sections-strip b { font-size: 17px; }
+}
+
+/* Feature panels (green) restored on the home page and main pages */
+.item-grid > .card.feature { padding: 44px 46px 40px; border-bottom: 0; }
+.item-grid > .card.feature:last-child { border-bottom: 0; }
+.feature.feature-lede { padding: 34px 120px 32px 46px; margin: 18px 0 26px; }
+.feature.feature-lede .story-kick { margin: 0 0 10px; display: block; }
+.feature.feature-lede p.deck { font-size: 20px; line-height: 1.55; margin: 0; color: #fff; max-width: none; }
+.feature.feature-lede p.deck a { color: #fff; }
+.page-hero .feature.feature-lede { margin-bottom: 8px; }
+@media (max-width: 960px) {
+  .item-grid > .card.feature { padding: 30px 24px; }
+  .feature.feature-lede { padding: 26px 24px 40px; }
+  .feature.feature-lede p.deck { font-size: 18px; }
+}
+
+/* Source links are plain text links everywhere. The button look stays on green feature panels only. */
+.card:not(.feature) p.read a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  color: var(--accent-ink); font-weight: 800;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: var(--accent-ink);
+}
+.card:not(.feature) p.read a:hover { background: none; color: var(--deep); text-decoration-color: var(--deep); }
