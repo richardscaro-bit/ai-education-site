@@ -76,7 +76,7 @@ div.post-note { background: var(--wash); border-left: 4px solid var(--accent); p
 }
 
 /* Post body fills the wrap, matching the hero, now that the sidebar is gone. */
-.page-blog-post .art-body { max-width: none; }
+.page-blog-post .art-body { max-width: none; padding-top: 22px; }
 .page-blog-post .art-body .post-note { max-width: none; }
 
 .page-blog-post .art-body > p:first-child::first-letter {
