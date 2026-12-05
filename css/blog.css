@@ -91,3 +91,44 @@ div.post-note { background: var(--wash); border-left: 4px solid var(--accent); p
   margin: 28px 0 8px;
   max-width: none;
 }
+
+/* Copyable student prompt on assignment posts. */
+.page-blog-post pre.student-prompt,
+.page-blog-post pre {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0 20px;
+  padding: 16px 18px;
+  background: var(--wash);
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--accent);
+  border-radius: 2px;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow-x: auto;
+  tab-size: 2;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.page-blog-post pre.student-prompt code,
+.page-blog-post pre code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Separate stacked feature cards on the blog index. */
+.page-blog .item-grid > .card.feature + .card.feature {
+  margin-top: 24px;
+}
