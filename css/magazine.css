@@ -1352,3 +1352,11 @@ html.sj .topic-links-menu .subnav-panel.plain.cols-3 { width: min(calc(100% + 2p
 .source-type .back-to-top { margin: -14px 0 26px; text-align: right; }
 .source-type .back-to-top a { font-size: .95rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
 @media (max-width:640px){ .source-type .back-to-top { margin: -10px 0 22px; } .source-type .back-to-top a { display:inline-block; padding:10px 0 4px; } }
+
+/* Home: Newest research lead. One Also new card, a link to Newest research, and a phone layout without Also new */
+.lvl-1 .also .also-more { margin: 18px 0 8px; font-weight: 700; font-size: 16px; }
+.lvl-1 .phone-more { display: none; margin: 14px 0 22px; font-weight: 700; }
+@media (max-width: 600px) {
+  .lvl-1 .also { display: none; }
+  .lvl-1 .phone-more { display: block; }
+}
